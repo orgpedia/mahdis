@@ -40,7 +40,7 @@ tasks := build_doc_ build_glossary_ translate_
 # make review TASK=<task>: which task's review make review opens
 TASK ?= build_doc_
 
-.PHONY: help install upgrade dev update_from_copier list_recent list_all pull_common pull_hf import input flow review scorecard export output push_hf clean_images clean_pdfs check studio
+.PHONY: help install upgrade dev update_from_copier list_recent list_all list_text_all pull_common pull_hf import input flow review scorecard export output push_hf clean_images clean_pdfs check studio
 
 help:
 	$(info Please use 'make <target>', where <target> is one of)
@@ -52,6 +52,8 @@ help:
 	$(info                 (commit first: copier needs a clean repo; one target with upgrade once both settle))
 	$(info   list_recent   import/pdfs.txt: the department's GRs on HF of the current and the last month (its files list))
 	$(info   list_all      import/pdfs.txt: every GR of the department on HF (its files list, pdfs/$(dept)/$(dept)_files.txt))
+	$(info   list_text_all import/pdfs.txt: only the GRs whose PDF is all text (the crawler's pdfinfo: no scans, no image)
+	$(info                 pages, no old fonts), for a run with no OCR; set ocr: none in department.yml for it)
 	$(info   pull_common   the department's lists; the other departments' sheets (from HF))
 	$(info   pull_hf       what import/pdfs.txt lists, from the HF dataset Orgpedia/mahGRs into LFS/mahGRs/: the PDFs')
 	$(info                 months, the tasks' GovDoc files of those months, every paid answer of the department)
@@ -66,7 +68,7 @@ help:
 	$(info   scorecard     build_doc_'s scorecard again (make flow makes it): flow/build_doc_/review/setup/scorecard.html)
 	$(info   export        each task's new GovDoc files moved to export/<task>/ and linked; status records and issues)
 	$(info   push_hf       export/ packed a month to a zip in LFS/ and uploaded, with the department's lists; then commit)
-	$(info   clean_images  the page images sent to IndicOCR (flow/build_doc_/logs/), after push_hf and git commit)
+	$(info   clean_images  the page images sent to IndicOCR (flow/build_doc_/logs/, and its workspace), after push_hf and git commit)
 	$(info   clean_pdfs    the PDFs and import/pdfs.txt (not while build_doc_ has failed GRs); build_doc_ then waits)
 	$(info                 for make list_all pull_hf import; translate_ runs without them: make -C flow/translate_)
 	$(info   check         the samples against what is expected of them; every department.yml setting decided)
@@ -122,6 +124,15 @@ list_recent list_all:
 	@$(say) "$@: the department's files list (pdfs/$(dept)/$(dept)_files.txt) from $(HF_DATASET)"
 	@$(hf_get) pdfs/$(dept)/$(dept)_files.txt > /dev/null
 	@$(run) mahdept list --$(subst list_,,$@) $(if $(QUIET),> /dev/null)
+
+# only the GRs whose PDF is all text, by the crawler's pdfinfo (mahgrs.md §W17): the scans, the PDFs with image pages or
+# old fonts and those with no pdfinfo wait for a later run. The files list and the pdfinfos fetched from the dataset
+list_text_all:
+	@test "$(kind)" != trial || { echo "$@: a trial's import/pdfs.txt is written by hand"; exit 1; }
+	@$(say) "$@: the department's files list and pdfinfos from $(HF_DATASET)"
+	@$(hf_get) pdfs/$(dept)/$(dept)_files.txt > /dev/null
+	@$(hf_get) --include "infos/$(dept)/pdfinfos/*" > /dev/null
+	@$(run) mahdept list --text-all $(if $(QUIET),> /dev/null)
 
 pull_hf:
 	@test -f import/pdfs.txt || { echo "pull_hf: no import/pdfs.txt (make list_all or list_recent; a trial's by hand)"; exit 1; }
@@ -207,13 +218,17 @@ push_hf:
 	test ! -d LFS/mahGRs/flow/$(dept)/common || $(hf_put) LFS/mahGRs/flow/$(dept)/common flow/$(dept)/common --commit-message "$(dept): its lists"
 
 # Space, for running the departments one after another (after push_hf and git commit). clean_images: the page images
-# sent to IndicOCR (flow/build_doc_/logs/deferred.jsonl.files/, about 0.6 MB a page); its answers are in responses/,
-# and make flow renders a page's image again whenever it needs one. clean_pdfs: the PDFs (import/pdfs/, import/pdfs.txt,
+# sent to IndicOCR (flow/build_doc_/logs/deferred.jsonl.files/, about 0.6 MB a page) and build_doc_'s workspace on the
+# OCR workspace API (<dept>-build_doc_, its images and batches; orgpedia/doc docflow.md §P11b), kept until the run is
+# done; its answers are in responses/, and make flow renders a page's image again whenever it needs one. A workspace
+# not deleted (a batch still running) is said, not a failure: the API deletes it after 7 days without activity. clean_pdfs: the PDFs (import/pdfs/, import/pdfs.txt,
 # LFS/mahGRs/pdfs/<dept>/: links when pull_hf had PDFS_FROM, else the archives fetched and the PDFs taken out of them),
 # not while build_doc_ has GRs failed or waiting for IndicOCR (flow/build_doc_/failed.txt: they need their PDFs). With
 # import/pdfs.txt gone build_doc_ does not run (make list_all pull_hf import first): translate_ still runs in its own
 # folder (make -C flow/translate_), reading build_doc_'s GovDoc files in export/, never the PDFs.
 clean_images:
+	cd flow/build_doc_ && uv run --no-sync docflow batch src/flow.yml --delete \
+	  || echo "clean_images: build_doc_'s workspace not deleted (docflow batch src/flow.yml --delete, in flow/build_doc_)"
 	rm -rf flow/build_doc_/logs/deferred.jsonl flow/build_doc_/logs/deferred.jsonl.files
 	@$(say) "clean_images: the page images sent to IndicOCR removed"
 
