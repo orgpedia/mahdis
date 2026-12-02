@@ -2,7 +2,7 @@
  "dept": "mahdis",
  "grs": 169,
  "set_aside": 0,
- "date": "2026-11-22",
+ "date": "2026-12-02",
  "run": {
   "listed": 173,
   "to_read": 169,
@@ -92,10 +92,10 @@
    "from 2020": 0.0
   },
   "no decision section": {
-   "all": 1.8,
+   "all": 0.6,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 1.8
+   "from 2020": 0.6
   },
   "no masthead section": {
    "all": 0.0,
@@ -110,22 +110,22 @@
    "from 2020": 0.0
   },
   "a section found without its heading": {
-   "all": 8.3,
+   "all": 2.4,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 8.3
+   "from 2020": 2.4
   },
   "with tables": {
-   "all": 65.7,
+   "all": 65.1,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 65.7
+   "from 2020": 65.1
   },
   "a table cell spilling": {
-   "all": 1.2,
+   "all": 0.6,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 1.2
+   "from 2020": 0.6
   },
   "a scan's table not kept": {
    "all": 0.0,
@@ -134,16 +134,16 @@
    "from 2020": 0.0
   },
   "flagged: a sentence cut in two": {
-   "all": 26.6,
+   "all": 9.5,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 26.6
+   "from 2020": 9.5
   },
   "flagged: a table to check": {
-   "all": 12.4,
+   "all": 9.5,
    "before 2010": null,
    "2010-2019": null,
-   "from 2020": 12.4
+   "from 2020": 9.5
   },
   "flagged: list lines read as one paragraph": {
    "all": 12.4,
@@ -317,13 +317,13 @@
   },
   "no decision section": {
    "all": [
-    3,
+    1,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    3,
+    1,
     169
    ]
   },
@@ -353,37 +353,37 @@
   },
   "a section found without its heading": {
    "all": [
-    14,
+    4,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    14,
+    4,
     169
    ]
   },
   "with tables": {
    "all": [
-    111,
+    110,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    111,
+    110,
     169
    ]
   },
   "a table cell spilling": {
    "all": [
-    2,
+    1,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    2,
+    1,
     169
    ]
   },
@@ -401,25 +401,25 @@
   },
   "flagged: a sentence cut in two": {
    "all": [
-    45,
+    16,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    45,
+    16,
     169
    ]
   },
   "flagged: a table to check": {
    "all": [
-    21,
+    16,
     169
    ],
    "before 2010": null,
    "2010-2019": null,
    "from 2020": [
-    21,
+    16,
     169
    ]
   },
@@ -473,33 +473,19 @@
   }
  },
  "issues": {
-  "core:block_unfinished": {
-   "step": "block_check",
-   "severity": "info",
-   "issues": 110,
-   "share": 26.6,
-   "grs": 45
-  },
   "core:table_total": {
    "step": "table_check",
    "severity": "warning",
-   "issues": 32,
-   "share": 4.1,
-   "grs": 7
-  },
-  "core:section_inferred": {
-   "step": "role_check",
-   "severity": "info",
-   "issues": 15,
-   "share": 8.3,
-   "grs": 14
+   "issues": 6,
+   "share": 3.6,
+   "grs": 6
   },
   "core:table_review": {
    "step": "block_check",
    "severity": "info",
-   "issues": 63,
-   "share": 12.4,
-   "grs": 21
+   "issues": 46,
+   "share": 9.5,
+   "grs": 16
   },
   "core:marker_sequence": {
    "step": "role_check",
@@ -518,9 +504,23 @@
   "core:table_column_empty": {
    "step": "table_check",
    "severity": "info",
-   "issues": 89,
-   "share": 5.9,
-   "grs": 10
+   "issues": 68,
+   "share": 4.7,
+   "grs": 8
+  },
+  "core:section_inferred": {
+   "step": "role_check",
+   "severity": "info",
+   "issues": 4,
+   "share": 2.4,
+   "grs": 4
+  },
+  "core:block_unfinished": {
+   "step": "block_check",
+   "severity": "info",
+   "issues": 57,
+   "share": 9.5,
+   "grs": 16
   },
   "core:text_suspect": {
    "step": "text_check",
@@ -532,16 +532,9 @@
   "core:running_header": {
    "step": "role_check",
    "severity": "warning",
-   "issues": 20,
-   "share": 2.4,
-   "grs": 4
-  },
-  "core:cell_spill": {
-   "step": "table_check",
-   "severity": "warning",
-   "issues": 9,
-   "share": 1.2,
-   "grs": 2
+   "issues": 22,
+   "share": 3.6,
+   "grs": 6
   },
   "core:page_number": {
    "step": "role_check",
@@ -559,6 +552,13 @@
   },
   "core:value_missing": {
    "step": "role_check",
+   "severity": "warning",
+   "issues": 1,
+   "share": 0.6,
+   "grs": 1
+  },
+  "core:cell_spill": {
+   "step": "table_check",
    "severity": "warning",
    "issues": 1,
    "share": 0.6,
