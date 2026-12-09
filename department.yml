@@ -9,8 +9,9 @@
 # conf/values.yml, before every docflow command. flow.yml is the same in every department. `make check` says whether
 # everything is decided and agrees.
 
-# the crawler's code (mahgetNewGRs/depts.txt): its folders on HuggingFace and in LFS/; its records (urlinfos/,
-# uploadinfos/) are copied by make import out of LFS/mahGRs/infos/mahdis/ into import/infos/
+# the crawler's code (mahgetNewGRs3's depts.yml and depts-new.yml): its folders on HuggingFace and in LFS/; its
+# records (urlinfos/, hfinfos/, pdfinfos/ and the rest) are copied by make import out of LFS/mahGRs/infos/mahdis/
+# into import/infos/mahdis/ (the template's decision 55)
 code: mahdis
 
 # department, or trial: a pseudo department for a new task (the template's spec §G10); a trial's import/pdfs.txt is
