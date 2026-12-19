@@ -8,7 +8,7 @@
     "sha1": "UXUA6NQZJTEFSK55ICUKA2CV7366FL2R"
   },
   "state": {
-    "last_revision": 36,
+    "last_revision": 48,
     "edits_file": "202503251437376335.pdf.edits.yml",
     "edits_hash": "",
     "steps": {},
@@ -22,20 +22,29 @@
       "gcv_page": "- - 0",
       "words": "383307e8b61de92c 97147e9f317aa84d 1",
       "text_check": "f872b3356d87ad1d 71c3cacba1a55a30 1",
+      "orient": "24efd86a59a9c0f4 94ab3b473bd3908f 1",
+      "deskew": "bdac018bf582d1c8 1cb73219dce043a6 1",
       "shapes": "c2c0b30e0ae88794 599b5f27b540fea0 1",
+      "turned": "3440396d01bb88b9 5202db1367afd722 1",
+      "ink": "618328d5db2d3a8b 5202db1367afd722 1",
       "lines": "840b4bc9327a8b90 90000918870979a3 1",
       "layout": "c42ac34716c7bb7d d93de30fb4238976 1",
       "tables": "be1ed0f9eaae285b 8e85b36a18df4b55 1",
       "table_check": "d8f4bf725bcf8f4e 6383e3d0026013a7 1",
       "split": "9c6506462df35ff5 1de3f2cec5b54461 1",
+      "script": "a4946e595c77be72 71d1e52ae6e48f00 1",
       "roles": "4b29b9c24ee42d5e bb2647f4127e028f 1",
-      "lists": "5a5a3aa5c5100f84 e3be31c0c94b35cb 1",
-      "role_check": "e11afecc09797435 1760be33731d13b2 1",
-      "block_check": "06807a18527f3129 cbba66e3d2b9ffb7 1",
+      "lists": "b77bc1a2ef9c797c b269fb5f4423b8ef 1",
+      "role_check": "1e643969f68dc3ff c92d111a04e1ee8f 1",
+      "block_check": "feb6796cac0e743f 1e7e64e8a725ba67 1",
       "values": "07076cba75ca1114 3bf805813d7628a5 1",
-      "issues_report": "f7c522ebe053195a - 1",
-      "repeats_report": "725c35a7944088e5 - 1",
-      "tables_report": "5828955b4d0798c8 - 1"
+      "main_text": "ef75e0a56a8f4c32 56e1445802e4c08f 1",
+      "personal": "5d1cd4d34b7506d2 7239d3d1c3df506c 1",
+      "mask": "8b0ef3aceb6fc3a0 6c6dfcc106365ab2 1",
+      "text_grade": "6abdcb63167473a4 9d96a139837c6505 1",
+      "issues_report": "f49a1b5214d06704 - 1",
+      "repeats_report": "7628dc586f681616 - 1",
+      "tables_report": "847ac4ebae6c9db2 - 1"
     }
   },
   "status": "done",
@@ -134,17 +143,62 @@
       "task": "pdf_shapes",
       "version": "1",
       "config_hash": "36998248cd95227f"
+    },
+    "orient": {
+      "task": "page_orienter",
+      "version": "2",
+      "config_hash": "0dbfbe0c20dd53da"
+    },
+    "deskew": {
+      "task": "page_deskewer",
+      "version": "2",
+      "config_hash": "0dc32dc3e69c1fc4"
+    },
+    "turned": {
+      "task": "turned_check",
+      "version": "1",
+      "config_hash": "d15926ac34b96c47"
+    },
+    "ink": {
+      "task": "ink_classifier",
+      "version": "1",
+      "config_hash": "ac5e4f492f9516f9"
+    },
+    "script": {
+      "task": "script_identifier",
+      "version": "1",
+      "config_hash": "3577669989c9c5c7"
+    },
+    "main_text": {
+      "task": "main_text",
+      "version": "1",
+      "config_hash": "85b88d67ca0f7b7b"
+    },
+    "personal": {
+      "task": "personal_tagger",
+      "version": "1",
+      "config_hash": "603e12ab09ae4677"
+    },
+    "mask": {
+      "task": "masker",
+      "version": "1",
+      "config_hash": "ee6f750fa0f804f1"
+    },
+    "text_grade": {
+      "task": "text_grader",
+      "version": "1",
+      "config_hash": "a33ee71da8497b2c"
     }
   },
   "output": {
     "path": "../../export/build_doc_/202503251437376335.pdf.govdoc.json.zst",
-    "sha256": "45f79a4f8756ea01c6d1c77926e03fbacf0cf1155027f658f9b9b81192030e50",
-    "sha1": "5KIZ6AJOI73XIATIYQY2TNZFKSACVTE2",
-    "size": 20188,
-    "revision": 36
+    "sha256": "9a8d229a8cc3bf42c53669518c9980c075180f9fc84e67e0ec84d18ab8b4e048",
+    "sha1": "Z25NPB6YUEREAZMUFIELEXYBSXD53XMC",
+    "size": 22632,
+    "revision": 48
   },
   "pages": 2,
   "image_pages": 0,
-  "fingerprint_applies": "4f093582ffd9ba6a",
-  "fingerprint": "0e39b7645a9b554e"
+  "fingerprint_applies": "3c7a0b3916bb526c",
+  "fingerprint": "3cdc26a68d199ac4"
 }

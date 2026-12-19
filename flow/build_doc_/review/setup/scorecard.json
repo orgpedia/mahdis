@@ -2,7 +2,7 @@
  "dept": "mahdis",
  "grs": 798,
  "set_aside": 0,
- "date": "2026-12-15",
+ "date": "2026-12-19",
  "run": {
   "listed": 798,
   "to_read": 798,
@@ -476,6 +476,13 @@
   }
  },
  "issues": {
+  "core:personal_review": {
+   "step": "personal",
+   "severity": "warning",
+   "issues": 46,
+   "share": 5.8,
+   "grs": 46
+  },
   "core:role_missing": {
    "step": "role_check",
    "severity": "warning",
@@ -524,6 +531,13 @@
    "issues": 26,
    "share": 3.3,
    "grs": 26
+  },
+  "core:split_disagrees": {
+   "step": "main_text",
+   "severity": "info",
+   "issues": 9,
+   "share": 1.1,
+   "grs": 9
   },
   "core:text_suspect": {
    "step": "text_check",
